@@ -56,7 +56,7 @@ return_date (TIMESTAMP) — дата и время возврата фильма
 Диаграмма с помощью ERD Tools
 <img width="1494" height="860" alt="image" src="https://github.com/user-attachments/assets/d862b8d4-0778-4afd-bdfb-b9618737c037" />
 
-SQL-код создания базы данных
+SQL-код создания базы данных. Выполнен в PGAdmin , талбицы созданы
 CREATE TABLE users (
   id BIGSERIAL PRIMARY KEY,
   named VARCHAR(25) NOT NULL,
@@ -104,6 +104,8 @@ CREATE TABLE orders (
   return_date TIMESTAMP
 );
 
+
+Запросы выполнены в Beaver
 1. Фильмы жанра «Драма», выпущенные после 2010 года:
 SELECT * FROM films WHERE genre = 'Драма' AND year > 2010;
 2. Список актёров, отсортированных по фамилии в алфавитном порядке:
@@ -116,3 +118,21 @@ LIMIT 5;
 SELECT * FROM films
 ORDER BY rating DESC
 LIMIT 5 OFFSET 5;
+
+//запросы проверила в beaver, работают.
+
+Результат создания таблиц и наполнения несколькими данными
+актеры actors
+<img width="1283" height="913" alt="image" src="https://github.com/user-attachments/assets/18786848-1438-46d0-a3e0-dbd6f62e4f2b" />
+фильмы films
+<img width="1215" height="306" alt="image" src="https://github.com/user-attachments/assets/7efe4d62-a499-4b17-92b4-a918dedc4ea9" />
+заказы orders
+<img width="651" height="306" alt="image" src="https://github.com/user-attachments/assets/9b6b25ac-cd73-4f95-b142-9933874ccb6d" />
+продюсеры producers
+<img width="757" height="274" alt="image" src="https://github.com/user-attachments/assets/3bcd5a4d-1acc-49b9-a88e-f2e89bbd4a27" />
+клиенты users
+<img width="860" height="241" alt="image" src="https://github.com/user-attachments/assets/f1b0caef-daf4-43d6-bbdf-e5fefd7fc085" />
+
+
+
+
