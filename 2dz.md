@@ -8,7 +8,7 @@ named (VARCHAR(25)) — имя клиента, обязательное поле
 email (VARCHAR(55)) — электронная почта клиента, обязательное поле;
 phone (VARCHAR(15)) — номер телефона клиента, обязательное поле;
 address (VARCHAR(255)) — адрес клиента (может быть пустым);
-created_at (TIMESTAMP) — дата и время создания записи о клиента.
+created_at (TIMESTAMP) — дата и время создания записи о клиенте.
 
 2. Сущность: films (Фильмы)
 
@@ -56,7 +56,8 @@ return_date (TIMESTAMP) — дата и время возврата фильма
 Диаграмма с помощью ERD Tools
 <img width="1494" height="860" alt="image" src="https://github.com/user-attachments/assets/d862b8d4-0778-4afd-bdfb-b9618737c037" />
 
-SQL-код создания базы данных. Выполнен в PGAdmin , талбицы созданы
+SQL-код создания базы данных. Выполнен в PGAdmin , таблицы созданы.
+
 CREATE TABLE users (
   id BIGSERIAL PRIMARY KEY,
   named VARCHAR(25) NOT NULL,
