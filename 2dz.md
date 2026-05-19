@@ -75,7 +75,7 @@ CREATE TABLE films (
   duration_minutes INT,
   description TEXT,
   created_at TIMESTAMP,
-  owner_user_id BIGINT REFERENCES users(id) -- связь: фильм принадлежит пользователю
+  owner_user_id BIGINT REFERENCES users(id) -- связь: фильм принадлежит клиенту
 );
 
 CREATE TABLE producers (
