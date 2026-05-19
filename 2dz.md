@@ -107,14 +107,21 @@ CREATE TABLE orders (
 
 Запросы выполнены в Beaver
 1. Фильмы жанра «Драма», выпущенные после 2010 года:
+
 SELECT * FROM films WHERE genre = 'Драма' AND year > 2010;
+
 2. Список актёров, отсортированных по фамилии в алфавитном порядке:
+
 SELECT * FROM actors ORDER BY lastname ASC;
+
 3. Топ‑5 фильмов с самым высоким рейтингом:
+
 SELECT * FROM films
 ORDER BY rating DESC
 LIMIT 5;
+
 4. Следующая страница (фильмы с 6‑го по 10‑й) из отсортированного по рейтингу списка:
+
 SELECT * FROM films
 ORDER BY rating DESC
 LIMIT 5 OFFSET 5;
@@ -123,14 +130,23 @@ LIMIT 5 OFFSET 5;
 
 Результат создания таблиц и наполнения несколькими данными
 актеры actors
+
 <img width="1283" height="913" alt="image" src="https://github.com/user-attachments/assets/18786848-1438-46d0-a3e0-dbd6f62e4f2b" />
+
 фильмы films
+
 <img width="1215" height="306" alt="image" src="https://github.com/user-attachments/assets/7efe4d62-a499-4b17-92b4-a918dedc4ea9" />
+
 заказы orders
+
 <img width="651" height="306" alt="image" src="https://github.com/user-attachments/assets/9b6b25ac-cd73-4f95-b142-9933874ccb6d" />
+
 продюсеры producers
+
 <img width="757" height="274" alt="image" src="https://github.com/user-attachments/assets/3bcd5a4d-1acc-49b9-a88e-f2e89bbd4a27" />
+
 клиенты users
+
 <img width="860" height="241" alt="image" src="https://github.com/user-attachments/assets/f1b0caef-daf4-43d6-bbdf-e5fefd7fc085" />
 
 
