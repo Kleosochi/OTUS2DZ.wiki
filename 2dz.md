@@ -104,4 +104,15 @@ CREATE TABLE orders (
   return_date TIMESTAMP
 );
 
-
+1. Фильмы жанра «Драма», выпущенные после 2010 года:
+SELECT * FROM films WHERE genre = 'Драма' AND year > 2010;
+2. Список актёров, отсортированных по фамилии в алфавитном порядке:
+SELECT * FROM actors ORDER BY lastname ASC;
+3. Топ‑5 фильмов с самым высоким рейтингом:
+SELECT * FROM films
+ORDER BY rating DESC
+LIMIT 5;
+4. Следующая страница (фильмы с 6‑го по 10‑й) из отсортированного по рейтингу списка:
+SELECT * FROM films
+ORDER BY rating DESC
+LIMIT 5 OFFSET 5;
