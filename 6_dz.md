@@ -11,8 +11,8 @@ FROM landmarks;
 SELECT *
 FROM routes
 WHERE ST_DWithin(
-    start_location,
-    ST_SetSRID(ST_MakePoint(2.3522, 48.8566), 4326),
+    start_location::geography,
+    ST_SetSRID(ST_MakePoint(2.3522, 48.8566), 4326)::geography,
     5000
 );
 
@@ -96,12 +96,13 @@ LIMIT 3;
 
 10. Напишите запрос, который выводит названия всех достопримечательностей, находящихся в пределах 10 км от центра Парижа (координаты 48.8566, 2.3522). Используйте функцию ST_Distance() для измерения расстояний.
 
-SELECT name, ST_Distance(
-    location,
-    ST_SetSRID(ST_MakePoint(2.3522, 48.8566), 4326)
-) AS distance
+SELECT name,
+       ST_Distance(
+           location::geography,
+           ST_SetSRID(ST_MakePoint(2.3522, 48.8566), 4326)::geography
+       ) AS distance
 FROM landmarks
 WHERE ST_Distance(
-    location,
-    ST_SetSRID(ST_MakePoint(2.3522, 48.8566), 4326)
-) <= 10000;
+          location::geography,
+          ST_SetSRID(ST_MakePoint(2.3522, 48.8566), 4326)::geography
+      ) <= 10000;
