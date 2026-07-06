@@ -32,12 +32,11 @@ DECLARE
     total_cost DECIMAL(10,2) := 0;
     rental_count INT;
 BEGIN
-    -- Считаем количество аренд для клиента
+
     SELECT COUNT(*) INTO rental_count
     FROM rentals
     WHERE customer_id = customer_id_param;
 
-    -- Умножаем на фиксированную цену (5 долларов)
     total_cost := rental_count * 5.0;
 
     RETURN total_cost;
@@ -56,12 +55,11 @@ DECLARE
     rental_count INT;
     customer_status VARCHAR;
 BEGIN
-    -- Получаем количество аренд для клиента
+
     SELECT COUNT(*) INTO rental_count
     FROM rentals
     WHERE customer_id = customer_id_param;
 
-    -- Определяем статус на основе количества аренд
     IF rental_count > 10 THEN
         customer_status := 'VIP';
     ELSIF rental_count BETWEEN 5 AND 10 THEN
@@ -81,7 +79,6 @@ RETURNS VARCHAR AS $$
 DECLARE
     popular_genre VARCHAR;
 BEGIN
-    -- Выбираем жанр с максимальным количеством аренд
     SELECT m.genre INTO popular_genre
     FROM rentals r
     JOIN movies m ON r.movie_id = m.movie_id
