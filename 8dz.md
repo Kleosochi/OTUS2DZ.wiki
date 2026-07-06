@@ -32,13 +32,10 @@ DECLARE
     total_cost DECIMAL(10,2) := 0;
     rental_count INT;
 BEGIN
-
     SELECT COUNT(*) INTO rental_count
     FROM rentals
     WHERE customer_id = customer_id_param;
-
     total_cost := rental_count * 5.0;
-
     RETURN total_cost;
 END;
 $$ LANGUAGE plpgsql;
@@ -55,11 +52,9 @@ DECLARE
     rental_count INT;
     customer_status VARCHAR;
 BEGIN
-
     SELECT COUNT(*) INTO rental_count
     FROM rentals
     WHERE customer_id = customer_id_param;
-
     IF rental_count > 10 THEN
         customer_status := 'VIP';
     ELSIF rental_count BETWEEN 5 AND 10 THEN
@@ -67,7 +62,6 @@ BEGIN
     ELSE
         customer_status := 'Newbie';
     END IF;
-
     RETURN customer_status;
 END;
 $$ LANGUAGE plpgsql;
@@ -85,7 +79,6 @@ BEGIN
     GROUP BY m.genre
     ORDER BY COUNT(*) DESC
     LIMIT 1;
-
     RETURN popular_genre;
 END;
 $$ LANGUAGE plpgsql;
