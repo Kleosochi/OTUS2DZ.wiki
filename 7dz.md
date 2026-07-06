@@ -3,16 +3,10 @@
 
 CREATE VIEW CustomerMovieRentalView AS
 SELECT
-    c.customer_id,
-    c.first_name AS customer_first_name,
-    c.last_name AS customer_last_name,
-    c.email,
-    m.movie_id,
-    m.title,
-    m.genre,
-    m.rating,
-    r.rental_date,
-    r.return_date
+    CONCAT(c.first_name, ' ', c.last_name) AS full_name,
+    c.phone_number,
+    m.title AS movie_title,
+    (r.return_date - r.rental_date) AS rental_days
 FROM rentals r
 JOIN customers c ON r.customer_id = c.customer_id
 JOIN movies m ON r.movie_id = m.movie_id;
