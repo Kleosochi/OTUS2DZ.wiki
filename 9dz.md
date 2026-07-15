@@ -63,7 +63,6 @@ BEGIN
     UPDATE movies
     SET rating = p_new_rating
     WHERE movie_id = p_movie_id;
-
     RAISE NOTICE 'Рейтинг фильма ID % обновлён до %', p_movie_id, p_new_rating;
 END;
 $$;
